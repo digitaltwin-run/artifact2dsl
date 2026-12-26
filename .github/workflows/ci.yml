@@ -25,7 +25,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: wellmanifest/dsl
-          ref: 8b5ef587a0eda2d16b6f979b991f66c7b3590fbe
+          ref: c9b44856168e80a0738342d0551c0f2ff64012c2
           path: wellmanifest-dsl
 
       - name: Set up Python

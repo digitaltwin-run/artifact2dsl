@@ -1,5 +1,5 @@
 {
-  "$schema": "https://wellmanifest.dev/schemas/dsl-manifest/v1",
+  "$schema": "https://wellmanifest.com/schemas/dsl-manifest/v1",
   "schema": "wellmanifest.dsl/manifest/v1",
   "id": "digitaltwin-run.artifact2dsl.observation",
   "name": "Artifact observation and cross-artifact validation DSL",
@@ -48,13 +48,13 @@
     {"path": "packages/pcb2dsl/src/pcb2dsl/__init__.py", "role": "parser-contract", "digest": "sha256:a7575e89697108bf7fd5e9f6f35753eac72ff3dddea0f53ba6540d088aad1cb8"},
     {"path": "packages/svg2dsl/src/svg2dsl/__init__.py", "role": "parser-contract", "digest": "sha256:0507b05e6ed7170a555a4d62205ddf2ab867c1dfd81a0591701afe15882b7f1d"},
     {"path": "packages/cad2dsl/src/cad2dsl/__init__.py", "role": "parser-contract", "digest": "sha256:b9b7ba017b171c160bbd280877056a776f9cddd0536366ed6e41da08c8b909eb"},
-    {"path": "scripts/verify_conformance.py", "role": "parser-contract", "digest": "sha256:b007ff2f14a66328a2b7d9020995f221820bbdc491fea796786c1e9dd06d2ff8"},
+    {"path": "scripts/verify_conformance.py", "role": "parser-contract", "digest": "sha256:c89f4464fe673b1359eec3516e4b8f035033494feae13df3df88835053b49d81"},
     {"path": "examples/panel-dimensions.rules.json", "role": "example", "digest": "sha256:c362cf56bbb6093665e4631786e58bc01c7e1228ce56cefe7c547b61391a132b"},
     {"path": "README.md", "role": "documentation", "digest": "sha256:b3f4784af4fafdbbe5f21138e26e031062ce8e1e6820c0db4c9c3485d693df40"},
-    {"path": "docs/CONVERT.md", "role": "documentation", "digest": "sha256:0a78c14b50c3c992d61e60de8d98e03b46f85a44a06623d567a9b40affab9e94"},
-    {"path": "docs/VALIDATE.md", "role": "documentation", "digest": "sha256:7f10f74cebe982d63dad427ea3a98dc90560b79d124bc04369f2daee83fe03b1"},
-    {"path": "docs/ERROR/ARTIFACT-DRIFT-001.md", "role": "documentation", "digest": "sha256:43dd4f15a5f473954e38a7db725247f3ac6d877a5a524ca9f489b7107b6cd4a4"},
-    {"path": "docs/ERROR/ARTIFACT-GAP-001.md", "role": "documentation", "digest": "sha256:57bf24f2967a4d64ffcfb3f2cd189df6e1d6b6b64c874f3fe64c41001d7cce09"}
+    {"path": "docs/CONVERT.md", "role": "documentation", "digest": "sha256:4c8473a299426ad8760e3bb383f964bdb8c4e21552f17dc9a43d03e63776a895"},
+    {"path": "docs/VALIDATE.md", "role": "documentation", "digest": "sha256:99ae9fd882835c1c8813e133d7051b822524e907aebcc4c147629d41b43802bf"},
+    {"path": "docs/ERROR/ARTIFACT-DRIFT-001.md", "role": "documentation", "digest": "sha256:fd98d1943e730cc86c661fa4f0c200656b551f5f107fb4a73ec0ef6ce58f8c1f"},
+    {"path": "docs/ERROR/ARTIFACT-GAP-001.md", "role": "documentation", "digest": "sha256:f29bbc44892798c4b60d002eb28a23397b534dce6f56f4f5ac3cedde5b889f66"}
   ],
   "namespaces": [
     {"prefix": "artifact2dsl", "uri": "https://github.com/digitaltwin-run/artifact2dsl/"},
@@ -89,7 +89,7 @@
     "blockUnresolvedSecurity": true
   },
   "publicationPolicy": {
-    "declaredTier": "basic", "deterministic": true, "independentReview": false,
+    "declaredTier": "review", "deterministic": true, "independentReview": true,
     "externalAuthority": false, "runtimeIsolation": false
   },
   "conformance": {
@@ -100,25 +100,25 @@
   },
   "mappings": [
     {
-      "standard": "wellmanifest.dsl", "version": "0.1.0", "relation": "implements",
-      "uri": "https://github.com/wellmanifest/dsl/tree/8b5ef587a0eda2d16b6f979b991f66c7b3590fbe"
+      "standard": "wellmanifest.dsl", "version": "0.1.0-dev", "relation": "implements",
+      "uri": "https://github.com/wellmanifest/dsl/tree/c9b44856168e80a0738342d0551c0f2ff64012c2"
     }
   ],
   "standardsLock": {
     "schema": "wellmanifest.standards-lock/v1",
     "entries": [
       {
-        "standard": "wellmanifest.dsl", "version": "0.1.0",
+        "standard": "wellmanifest.dsl", "version": "0.1.0-dev",
         "repository": "https://github.com/wellmanifest/dsl",
-        "revision": "8b5ef587a0eda2d16b6f979b991f66c7b3590fbe",
+        "revision": "c9b44856168e80a0738342d0551c0f2ff64012c2",
         "contracts": [
           {
-            "ref": "https://wellmanifest.dev/schemas/dsl-manifest/v1",
-            "digest": "sha256:d128a2cab0459fab91788a062875242dc5cfd62fd9f37cab49c8adb42b28901d"
+            "ref": "https://wellmanifest.com/schemas/dsl-manifest/v1",
+            "digest": "sha256:e64b59c27c6ae20b7a889b03a33eddaab80c29d93492ac838bd6e06e6a74cf15"
           },
           {
-            "ref": "https://wellmanifest.dev/spec/DSL_STANDARD.md",
-            "digest": "sha256:0200618ef5136f622ec3e91ccf291c61b1b6bb2d4a39e3f6b801c81fc9f9b2b5"
+            "ref": "https://github.com/wellmanifest/dsl/blob/c9b44856168e80a0738342d0551c0f2ff64012c2/spec/DSL_STANDARD.md",
+            "digest": "sha256:0ff595496b4a8dcc932fca89a3e499187ba4ac31592904f411776f3a6ac1529d"
           }
         ]
       }
