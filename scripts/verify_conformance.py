@@ -6,6 +6,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -56,9 +57,13 @@ def main() -> int:
     locked_contracts = {item.get("ref"): item.get("digest") for item in (dsl_lock or {}).get("contracts", [])}
     standard_schema = STANDARD / "schemas/dsl-manifest.schema.json"
     standard_spec = STANDARD / "spec/DSL_STANDARD.md"
+    spec_reference = (
+        "https://github.com/wellmanifest/dsl/blob/"
+        f"{(dsl_lock or {}).get('revision')}/spec/DSL_STANDARD.md"
+    )
     standard_files = {
-        "https://wellmanifest.dev/schemas/dsl-manifest/v1": standard_schema,
-        "https://wellmanifest.dev/spec/DSL_STANDARD.md": standard_spec,
+        "https://wellmanifest.com/schemas/dsl-manifest/v1": standard_schema,
+        spec_reference: standard_spec,
     }
     for reference, target in standard_files.items():
         expected = locked_contracts.get(reference)
@@ -72,6 +77,19 @@ def main() -> int:
             problems.append(f"wellmanifest/dsl {where}: {error.message}")
     else:
         problems.append(f"wellmanifest/dsl schema not found at {standard_schema}")
+    checker = STANDARD / "src/dsl_check.py"
+    if checker.is_file():
+        # The JSON Schema covers only the shape; the checker also reads help pages and tiers.
+        completed = subprocess.run(
+            [sys.executable, str(checker), "validate", "--root", str(ROOT), str(manifest_path)],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        if completed.returncode:
+            problems.append(f"wellmanifest/dsl checker: {(completed.stdout + completed.stderr).strip()}")
+    else:
+        problems.append(f"wellmanifest/dsl checker not found at {checker}")
     for problem in problems:
         print(f"✗ {problem}", file=sys.stderr)
     if problems:
