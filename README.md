@@ -140,3 +140,6 @@ PANEL9_NETLIST=/path/to/panel9.xml make panel9
 
 The workspace adopts `wellmanifest.dsl/manifest/v1`; the observation AST is
 canonical JSON and all projections are descriptive/read-only.
+
+See [docs/README.md](docs/README.md) for the documentation index and
+[errors/README.md](errors/README.md) for the error catalog.
