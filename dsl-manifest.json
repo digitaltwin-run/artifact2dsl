@@ -50,7 +50,7 @@
     {"path": "packages/cad2dsl/src/cad2dsl/__init__.py", "role": "parser-contract", "digest": "sha256:b9b7ba017b171c160bbd280877056a776f9cddd0536366ed6e41da08c8b909eb"},
     {"path": "scripts/verify_conformance.py", "role": "parser-contract", "digest": "sha256:c89f4464fe673b1359eec3516e4b8f035033494feae13df3df88835053b49d81"},
     {"path": "examples/panel-dimensions.rules.json", "role": "example", "digest": "sha256:c362cf56bbb6093665e4631786e58bc01c7e1228ce56cefe7c547b61391a132b"},
-    {"path": "README.md", "role": "documentation", "digest": "sha256:b3f4784af4fafdbbe5f21138e26e031062ce8e1e6820c0db4c9c3485d693df40"},
+    {"path": "README.md", "role": "documentation", "digest": "sha256:38a5d7e28584a3ffdc88371adc911ce113cd21f7e894b56338aa294b5fd1015b"},
     {"path": "docs/CONVERT.md", "role": "documentation", "digest": "sha256:4c8473a299426ad8760e3bb383f964bdb8c4e21552f17dc9a43d03e63776a895"},
     {"path": "docs/VALIDATE.md", "role": "documentation", "digest": "sha256:99ae9fd882835c1c8813e133d7051b822524e907aebcc4c147629d41b43802bf"},
     {"path": "docs/ERROR/ARTIFACT-DRIFT-001.md", "role": "documentation", "digest": "sha256:fd98d1943e730cc86c661fa4f0c200656b551f5f107fb4a73ec0ef6ce58f8c1f"},

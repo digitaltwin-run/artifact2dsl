@@ -53,3 +53,15 @@ def test_cli_validates_saved_dsl_documents(tmp_path: Path, capsys) -> None:
 
     assert main(["validate", str(schematic_dsl), str(board_dsl), "--dsl", "--compact"]) == 0
     assert json.loads(capsys.readouterr().out)["status"] == "passed"
+
+
+def test_cli_reports_version(capsys) -> None:
+    try:
+        main(["--version"])
+    except SystemExit as exc:
+        assert exc.code == 0
+    else:
+        raise AssertionError("expected --version to exit cleanly")
+    out = capsys.readouterr().out
+    assert out.startswith("artifact2dsl ")
+    assert "installed:" in out

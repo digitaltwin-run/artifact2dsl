@@ -5,12 +5,23 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from importlib.metadata import PackageNotFoundError
+from importlib.metadata import version as package_version
 from pathlib import Path
 
+from . import __version__
 from .cli_support import emit
 from .compare import compare_documents, load_rules
 from .model import ConversionError, load_document
 from .registry import convert_path, converters
+
+
+def _version_string() -> str:
+    try:
+        installed = package_version("artifact2dsl")
+    except PackageNotFoundError:
+        installed = "not-installed"
+    return f"artifact2dsl {__version__} (installed: {installed})"
 
 
 def _conversion_options(
@@ -37,6 +48,7 @@ def _convert_many(artifacts: list[str], netlist: str | None, auto_netlist: bool)
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="artifact2dsl")
+    parser.add_argument("--version", action="version", version=_version_string())
     sub = parser.add_subparsers(dest="command", required=True)
     convert = sub.add_parser("convert", help="Convert one or more native artifacts to observation DSL.")
     convert.add_argument("artifacts", nargs="+")

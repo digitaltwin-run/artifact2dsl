@@ -1,0 +1,14 @@
+version: '1.0'
+project:
+  name: artifact2dsl
+  type:
+    - python
+  description: Evidence-bound artifact observation DSL and deterministic cross-artifact validation
+versioning:
+  strategy: semver
+  files:
+    - pyproject.toml:version
+    - src/artifact2dsl/__init__.py:__version__
+strategies:
+  python:
+    publish_enabled: false
